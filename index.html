@@ -44,6 +44,9 @@
     .slot:disabled{border-color:#e5dfe1;background:var(--gray-bg);color:#aaa2a5;text-decoration:line-through;cursor:not-allowed}
     .slot.selected{background:var(--wine);border-color:var(--wine);color:white;text-decoration:none}
     .duration{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8f3f4;color:var(--wine-dark);font-size:.92rem}
+    .evaluation-note{margin:0 0 16px;padding:15px 17px;border:1px solid #e7d7db;border-left:4px solid var(--wine);border-radius:11px;background:#fbf7f8;color:var(--wine-dark);font-size:.92rem}
+    .evaluation-note strong{color:var(--wine-dark)}
+    .evaluation-note p{margin:5px 0 0;color:var(--muted)}
     .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;background:var(--wine);color:white;font:inherit;font-weight:700;cursor:pointer}
     .btn:hover{background:var(--wine-dark)}
     .btn:disabled{opacity:.55;cursor:not-allowed}
@@ -110,12 +113,10 @@
         <div class="step"><span class="step-number">2</span><h2>Escolha os procedimentos</h2></div>
         <p class="sub">Você pode selecionar mais de um procedimento.</p>
         
-        <div class="duration" style="margin-bottom:16px">
-  <strong>Está em dúvida sobre o que seu cabelo precisa?</strong><br>
-  Se você não sabe qual procedimento escolher, selecione
-  <strong>Avaliação gratuita</strong>. A profissional irá avaliar
-  seus fios e orientar você sobre o tratamento mais adequado.
-</div>
+        <aside class="evaluation-note" aria-label="Orientação sobre avaliação gratuita">
+          <strong>Está em dúvida sobre o que seu cabelo precisa?</strong>
+          <p>Se você não sabe qual procedimento escolher, selecione <strong>Avaliação gratuita</strong>. A profissional avaliará seus fios e orientará você sobre o cuidado mais adequado.</p>
+        </aside>
         <div class="procedure-grid" id="procedureList">
           <label class="procedure"><input type="checkbox" value="Avaliação gratuita">Avaliação gratuita</label>
           <label class="procedure"><input type="checkbox" value="Corte">Corte</label>
