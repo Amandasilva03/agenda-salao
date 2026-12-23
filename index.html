@@ -3,84 +3,282 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6f4a53">
-  <title>Agendamento | STUDIO CLEUDE DESIGNER </title>
+  <meta name="theme-color" content="#6c4651">
+  <meta name="description" content="Agendamento online do STUDIO CLEUDE DESIGNER.">
+  <title>Agendamento | STUDIO CLEUDE DESIGNER</title>
   <style>
     :root {
-      --wine:#704a54; --wine-dark:#553640; --rose:#f4e9eb;
-      --ink:#30272a; --muted:#766b6e; --line:#e8dfe1;
-      --green:#267b55; --green-bg:#e8f5ed; --gray-bg:#f0edef;
-      --white:#fff; --shadow:0 16px 48px rgba(57,35,42,.09);
+      --wine: #704b56;
+      --wine-dark: #533640;
+      --wine-soft: #f5edef;
+      --rose: #ead9dd;
+      --cream: #fbf8f7;
+      --paper: #ffffff;
+      --ink: #30282b;
+      --muted: #7d7074;
+      --line: #e9e0e2;
+      --green: #236b4a;
+      --green-bg: #edf7f0;
+      --gray-bg: #f1edef;
+      --danger: #963f45;
+      --shadow: 0 18px 50px rgba(66, 42, 49, .075);
+      --radius: 22px;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:#faf7f7;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
-    .page{max-width:900px;margin:0 auto;padding:28px 18px 60px}
-    header{text-align:center;margin:8px auto 24px}
-    .eyebrow{color:var(--wine);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);margin:8px 0 4px}
-    header p{color:var(--muted);margin:0}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow);margin:16px 0}
-    .step{display:flex;align-items:center;gap:10px;margin:0 0 20px}
-    .step-number{width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;font-weight:700}
-    h2{font-size:1.08rem;margin:0;font-weight:700}
-    .sub{font-size:.9rem;color:var(--muted);margin:-12px 0 18px 40px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .field{display:flex;flex-direction:column;gap:6px}
-    .field.full{grid-column:1/-1}
-    label,.field-label{font-size:.88rem;font-weight:650}
-    input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dcd2d5;border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}
-    input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px #704a5417}
-    .choice-row{display:flex;flex-wrap:wrap;gap:10px}
-    .choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px 13px;cursor:pointer;font-size:.9rem}
-    .choice input{width:auto;margin:0;accent-color:var(--wine)}
-    .procedure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .procedure{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);padding:12px;border-radius:12px;cursor:pointer;font-size:.92rem}
-    .procedure input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--wine);flex:0 0 auto}
-    .procedure:has(input:checked){border-color:var(--wine);background:#fbf6f7}
-    .hint{font-size:.82rem;color:var(--muted);margin:10px 0 0}
-    .hidden{display:none!important}
-    .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:14px}
-    .slot{border:1px solid #b7d9c5;background:var(--green-bg);color:#17633f;border-radius:9px;padding:10px 7px;font-weight:700;cursor:pointer}
-    .slot:disabled{border-color:#e5dfe1;background:var(--gray-bg);color:#aaa2a5;text-decoration:line-through;cursor:not-allowed}
-    .slot.selected{background:var(--wine);border-color:var(--wine);color:white;text-decoration:none}
-    .duration{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8f3f4;color:var(--wine-dark);font-size:.92rem}
-    .evaluation-note{margin:0 0 16px;padding:15px 17px;border:1px solid #e7d7db;border-left:4px solid var(--wine);border-radius:11px;background:#fbf7f8;color:var(--wine-dark);font-size:.92rem}
-    .evaluation-note strong{color:var(--wine-dark)}
-    .evaluation-note p{margin:5px 0 0;color:var(--muted)}
-    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;background:var(--wine);color:white;font:inherit;font-weight:700;cursor:pointer}
-    .btn:hover{background:var(--wine-dark)}
-    .btn:disabled{opacity:.55;cursor:not-allowed}
-    .actions{display:flex;justify-content:flex-end;margin-top:22px}
-    .message{padding:13px 15px;border-radius:10px;margin:14px 0;font-size:.92rem}
-    .error{background:#fff0f0;color:#9b3030}
-    .success{background:#eaf6ee;color:#206541}
-    .small{font-size:.8rem;color:var(--muted)}
-    .loading{color:var(--muted);font-size:.9rem;margin-top:12px}
-    footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px}
-    @media(max-width:620px){.grid,.procedure-grid{grid-template-columns:1fr}.page{padding:18px 12px 40px}.card{border-radius:15px}}
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(234, 217, 221, .5), transparent 28rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, input, select { font: inherit; }
+    .page { width: min(920px, 100% - 32px); margin: 0 auto; padding: 34px 0 56px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 54px) 24px;
+      margin-bottom: 22px;
+      text-align: center;
+      color: #fff;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #76525c, #583943 75%);
+      box-shadow: 0 20px 48px rgba(83, 54, 64, .18);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 260px; height: 260px; top: -165px; right: -65px; }
+    .hero::after { width: 190px; height: 190px; bottom: -145px; left: -50px; }
+    .brand-mark {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      margin-bottom: 13px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      letter-spacing: .04em;
+    }
+    .eyebrow { margin: 0; color: #f0dfe3; font-size: .72rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 9px 0 7px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+    .hero-copy { margin: 0 auto; max-width: 530px; color: rgba(255,255,255,.82); font-size: .96rem; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #fff; font-size: .76rem; }
+
+    .card {
+      margin: 16px 0;
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.96);
+      box-shadow: var(--shadow);
+    }
+    .step-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+    .step-number {
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--wine-dark);
+      background: var(--wine-soft);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    h2 { margin: 0; font-size: 1.08rem; font-weight: 760; letter-spacing: -.015em; }
+    .step-caption { margin: 3px 0 0; color: var(--muted); font-size: .83rem; }
+    .field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field-label, label { color: #44383d; font-size: .88rem; font-weight: 680; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    input:not([type="checkbox"]):not([type="radio"]), select {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #ded3d7;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    input:focus, select:focus { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(112,75,86,.11); }
+    input::placeholder { color: #a69a9e; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-size: .88rem;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .choice:has(input:checked) { border-color: var(--wine); background: var(--wine-soft); }
+    .choice input { width: 17px; height: 17px; margin: 0; accent-color: var(--wine); }
+    .new-fields { margin-top: 18px; padding-top: 18px; border-top: 1px solid #f0e9eb; }
+
+    .evaluation-note {
+      margin: 0 0 18px;
+      padding: 16px 18px;
+      border: 1px solid #eadde0;
+      border-left: 4px solid var(--wine);
+      border-radius: 14px;
+      background: #fbf7f8;
+    }
+    .evaluation-note strong { color: var(--wine-dark); font-size: .91rem; }
+    .evaluation-note p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; }
+    .procedure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .procedure {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 62px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .procedure:hover { border-color: #c8b1b8; transform: translateY(-1px); }
+    .procedure:has(input:checked) {
+      border-color: var(--wine);
+      background: #fbf6f7;
+      box-shadow: inset 0 0 0 1px rgba(112,75,86,.12);
+    }
+    .procedure input {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      margin: 1px 0 0;
+      accent-color: var(--wine);
+      cursor: pointer;
+    }
+    .procedure span { color: #40353a; font-size: .9rem; font-weight: 650; line-height: 1.4; }
+    .hint { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
+    .hidden { display: none !important; }
+
+    .duration-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid #eadde0;
+      border-radius: 15px;
+      background: linear-gradient(110deg, #fbf5f6, #fff);
+    }
+    .duration-label { color: var(--muted); font-size: .8rem; font-weight: 650; }
+    .duration-value { display: block; margin-top: 2px; color: var(--wine-dark); font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em; }
+    .selected-count { color: var(--wine); font-size: .8rem; font-weight: 700; text-align: right; }
+    .addon-note { margin-top: 11px; }
+
+    .schedule-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
+    .loading { margin-top: 12px; color: var(--muted); font-size: .86rem; }
+    .slot-legend { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 14px; color: var(--muted); font-size: .76rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #7bb995; }
+    .legend-dot.unavailable { background: #c8c0c3; }
+    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 9px; margin-top: 14px; }
+    .slot {
+      min-height: 43px;
+      padding: 9px 7px;
+      border: 1px solid #b9d8c5;
+      border-radius: 11px;
+      color: #205f40;
+      background: var(--green-bg);
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .slot:not(:disabled):hover { transform: translateY(-1px); background: #dff0e5; }
+    .slot:disabled { border-color: #e5dfe1; color: #aaa1a5; background: var(--gray-bg); text-decoration: line-through; cursor: not-allowed; }
+    .slot.selected { border-color: var(--wine); color: #fff; background: var(--wine); text-decoration: none; }
+    .selected-time { margin-top: 13px; color: var(--wine-dark); font-size: .85rem; font-weight: 700; }
+
+    .message { margin: 16px 0; padding: 14px 16px; border-radius: 13px; font-size: .9rem; }
+    .message.error { border: 1px solid #f0d1d3; color: var(--danger); background: #fff4f4; }
+    .message.success { border: 1px solid #cce5d4; color: #236b4a; background: #eff8f1; }
+    .actions { display: flex; justify-content: flex-end; margin-top: 22px; }
+    .btn {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--wine);
+      box-shadow: 0 9px 20px rgba(112,75,86,.18);
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--wine-dark); box-shadow: 0 12px 24px rgba(112,75,86,.22); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .footer { padding: 20px 10px 0; color: var(--muted); text-align: center; font-size: .78rem; }
+    .footer strong { display: block; margin-bottom: 3px; color: var(--wine); font-size: .76rem; letter-spacing: .12em; }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 22px, 560px); padding: 14px 0 34px; }
+      .hero { margin-bottom: 14px; border-radius: 22px; }
+      .card { margin: 12px 0; border-radius: 18px; }
+      .grid, .procedure-grid, .schedule-grid { grid-template-columns: 1fr; }
+      .procedure { min-height: 58px; }
+      .actions .btn { width: 100%; }
+      .duration-panel { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <main class="page">
-    <header>
-      <div class="eyebrow">Estúdio de Beleza</div>
-      <h1>Agende seu horário</h1>
-      <p>Escolha seus procedimentos e encontre o melhor horário para você.</p>
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <p class="eyebrow">STUDIO CLEUDE DESIGNER</p>
+      <h1>Seu momento de cuidado</h1>
+      <p class="hero-copy">Escolha seus procedimentos, consulte os horários disponíveis e solicite seu agendamento.</p>
+      <div class="hero-tag">✦ Atendimento com hora marcada</div>
     </header>
 
     <form id="bookingForm" novalidate>
       <section class="card">
-        <div class="step"><span class="step-number">1</span><h2>Vamos começar</h2></div>
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div><h2>Vamos começar</h2><p class="step-caption">Conte um pouquinho sobre você.</p></div>
+        </div>
         <div class="field full">
           <span class="field-label">Você já é nossa cliente?</span>
           <div class="choice-row">
-            <label class="choice"><input type="radio" name="returning" value="sim" required> Sim</label>
+            <label class="choice"><input type="radio" name="returning" value="sim" required> Sim, já sou cliente</label>
             <label class="choice"><input type="radio" name="returning" value="nao"> Não, é minha primeira vez</label>
           </div>
         </div>
-        <div class="grid" style="margin-top:15px">
+        <div class="grid new-fields">
           <div class="field full">
-            <label for="name">Nome*</label>
+            <label for="name">Nome *</label>
             <input id="name" autocomplete="name" required placeholder="Digite seu nome">
           </div>
           <div id="newCustomerFields" class="field full hidden">
@@ -92,7 +290,7 @@
               <div class="field">
                 <label for="source">Por onde conheceu o salão? *</label>
                 <select id="source">
-                  <option value="">Selecione</option>
+                  <option value="">Selecione uma opção</option>
                   <option>Instagram</option><option>WhatsApp</option><option>Indicação</option><option>Outros</option>
                 </select>
               </div>
@@ -110,33 +308,42 @@
       </section>
 
       <section class="card">
-        <div class="step"><span class="step-number">2</span><h2>Escolha os procedimentos</h2></div>
-        <p class="sub">Você pode selecionar mais de um procedimento.</p>
-        
+        <div class="step-heading">
+          <span class="step-number">02</span>
+          <div><h2>Escolha os procedimentos</h2><p class="step-caption">Você pode marcar mais de uma opção.</p></div>
+        </div>
         <aside class="evaluation-note" aria-label="Orientação sobre avaliação gratuita">
           <strong>Está em dúvida sobre o que seu cabelo precisa?</strong>
-          <p>Se você não sabe qual procedimento escolher, selecione <strong>Avaliação gratuita</strong>. A profissional avaliará seus fios e orientará você sobre o cuidado mais adequado.</p>
+          <p>Selecione <strong>Avaliação gratuita</strong>. A profissional avaliará seus fios e orientará você sobre o cuidado mais adequado.</p>
         </aside>
+
         <div class="procedure-grid" id="procedureList">
-          <label class="procedure"><input type="checkbox" value="Avaliação gratuita">Avaliação gratuita</label>
-          <label class="procedure"><input type="checkbox" value="Corte">Corte</label>
-          <label class="procedure"><input type="checkbox" value="Escova">Escova (lavagem básica e modelagem)</label>
-          <label class="procedure"><input type="checkbox" value="Hidratação">Hidratação (tratamento definido após avaliação)</label>
-          <label class="procedure"><input type="checkbox" value="Cauterização">Cauterização</label>
-          <label class="procedure"><input type="checkbox" value="Coloração/pintura">Coloração / pintura</label>
-          <label class="procedure"><input type="checkbox" value="Botox Capilar">Botox capilar</label>
-          <label class="procedure"><input type="checkbox" value="Progressiva">Progressiva</label>
-          <label class="procedure"><input type="checkbox" value="Design de sobrancelha">Design de sobrancelha</label>
-          <label class="procedure"><input type="checkbox" value="Henna">Henna</label>
+          <label class="procedure"><input type="checkbox" value="Avaliação gratuita"><span>Avaliação gratuita</span></label>
+          <label class="procedure"><input type="checkbox" value="Corte"><span>Corte</span></label>
+          <label class="procedure"><input type="checkbox" value="Escova"><span>Escova <span class="small">(lavagem básica e modelagem)</span></span></label>
+          <label class="procedure"><input type="checkbox" value="Hidratação"><span>Hidratação <span class="small">(tratamento definido após avaliação)</span></span></label>
+          <label class="procedure"><input type="checkbox" value="Cauterização"><span>Cauterização</span></label>
+          <label class="procedure"><input type="checkbox" value="Coloração/pintura"><span>Coloração / pintura</span></label>
+          <label class="procedure"><input type="checkbox" value="Botox Capilar"><span>Botox capilar</span></label>
+          <label class="procedure"><input type="checkbox" value="Progressiva"><span>Progressiva</span></label>
+          <label class="procedure"><input type="checkbox" value="Design de sobrancelha"><span>Design de sobrancelha</span></label>
+          <label class="procedure"><input type="checkbox" value="Henna"><span>Henna</span></label>
         </div>
         <p class="hint">A hidratação é escolhida pela profissional conforme a necessidade dos fios. Quando Escova e Hidratação forem marcadas juntas, a etapa de lavagem será compartilhada.</p>
-        <div id="durationBox" class="duration hidden"></div>
-        <div id="addOnNote" class="hint hidden">Design de sobrancelha ou Henna podem ser realizados durante a pausa de alguns procedimentos capilares, sem aumentar o tempo previsto, mediante confirmação da profissional.</div>
+
+        <div id="durationBox" class="duration-panel hidden" aria-live="polite">
+          <div><span class="duration-label">Tempo estimado de atendimento</span><strong class="duration-value" id="durationValue">—</strong></div>
+          <span class="selected-count" id="selectedCount"></span>
+        </div>
+        <p id="addOnNote" class="hint addon-note hidden">Design de sobrancelha ou Henna podem ser realizados durante a pausa de alguns procedimentos capilares, sem aumentar o tempo previsto, mediante confirmação da profissional.</p>
       </section>
 
       <section class="card hidden" id="hairSection">
-        <div class="step"><span class="step-number">3</span><h2>Conhecendo seu cabelo</h2></div>
-        <p class="sub">Como você ainda não é cliente, o preenchimento da anamnese é obrigatório para procedimentos capilares. Se selecionar “Avaliação gratuita”, não será necessário preencher esta etapa, pois as informações serão levantadas durante a avaliação.</p>
+        <div class="step-heading">
+          <span class="step-number">03</span>
+          <div><h2>Conhecendo seu cabelo</h2><p class="step-caption">Essas informações ajudam a preparar seu atendimento.</p></div>
+        </div>
+        <p class="hint" style="margin:0 0 18px">Como você ainda não é cliente, o preenchimento é obrigatório para procedimentos capilares. Ao selecionar “Avaliação gratuita”, esta etapa não será necessária.</p>
         <div class="grid">
           <div class="field">
             <label for="length">Comprimento *</label>
@@ -151,7 +358,7 @@
             <select id="texture"><option value="">Selecione</option><option>Liso</option><option>Ondulado</option><option>Cacheado</option><option>Crespo</option></select>
           </div>
           <div class="field full">
-            <span class="field-label">Possui alguma química? (pode marcar mais de uma)</span>
+            <span class="field-label">Possui alguma química? <span class="small">(pode marcar mais de uma)</span></span>
             <div class="choice-row">
               <label class="choice"><input type="checkbox" name="chemistry" value="Não possui">Não possui</label>
               <label class="choice"><input type="checkbox" name="chemistry" value="Tintura">Tintura</label>
@@ -162,7 +369,7 @@
             </div>
           </div>
           <div class="field full">
-            <span class="field-label">Como está seu cabelo atualmente? (pode marcar mais de uma)</span>
+            <span class="field-label">Como está seu cabelo atualmente? <span class="small">(pode marcar mais de uma)</span></span>
             <div class="choice-row">
               <label class="choice"><input type="checkbox" name="condition" value="Saudável">Saudável</label>
               <label class="choice"><input type="checkbox" name="condition" value="Pontas duplas/ressecadas">Pontas duplas/ressecadas</label>
@@ -178,300 +385,413 @@
       </section>
 
       <section class="card">
-        <div class="step"><span class="step-number" id="dateStepNumber">4</span><h2>Escolha a data e o horário</h2></div>
-        <div class="grid">
+        <div class="step-heading">
+          <span class="step-number">04</span>
+          <div><h2>Escolha a data e o horário</h2><p class="step-caption">Os horários disponíveis serão mostrados após escolher a data.</p></div>
+        </div>
+        <div class="schedule-grid">
           <div class="field">
-            <label for="date">Data *</label>
+            <label for="date">Data do atendimento *</label>
             <input id="date" type="date" required>
+            <p class="hint">Atendimento todos os dias, das 08h às 12h e das 14h às 17h.</p>
           </div>
           <div class="field">
-            <label>Tempo estimado</label>
-            <div id="durationDisplay" class="duration" style="margin:0">Selecione os procedimentos</div>
+            <span class="field-label">Duração prevista</span>
+            <div id="durationDisplay" class="duration-panel" style="margin:0;min-height:70px"><strong class="duration-value" id="durationDisplayValue" style="margin:0">Aguardando procedimentos</strong></div>
+            <div class="slot-legend"><span class="legend-item"><i class="legend-dot"></i> Disponível</span><span class="legend-item"><i class="legend-dot unavailable"></i> Indisponível</span></div>
           </div>
         </div>
-        <p class="hint">Atendimento todos os dias: 08h às 12h e 14h às 17h. Os horários são iniciados a cada 30 minutos.</p>
-        <div id="slotStatus" class="loading">Selecione os procedimentos e uma data para consultar os horários.</div>
+        <div id="slotStatus" class="loading" aria-live="polite">Selecione os procedimentos e uma data para consultar os horários.</div>
         <div id="slots" class="slots"></div>
+        <div id="selectedTime" class="selected-time" aria-live="polite"></div>
         <input type="hidden" id="startTime">
       </section>
 
       <div id="formMessage" role="status" aria-live="polite"></div>
-      <div class="actions"><button class="btn" id="submitBtn" type="submit">Confirmar agendamento</button></div>
+      <div class="actions"><button class="btn" id="submitBtn" type="submit">Solicitar agendamento <span aria-hidden="true">→</span></button></div>
     </form>
-    <footer>Após confirmar, você será direcionada ao WhatsApp do salão para finalizar o contato.</footer>
+
+    <footer class="footer"><strong>STUDIO CLEUDE DESIGNER</strong>Após o envio, você será direcionada ao WhatsApp do salão para finalizar o contato.</footer>
   </main>
 
   <iframe name="bookingFrame" id="bookingFrame" title="Envio do agendamento" style="display:none"></iframe>
 
-<script>
-  // Use sempre a URL permanente da implantação do Apps Script, terminada em /exec.
-  const API_URL = "https://script.google.com/macros/s/AKfycbz7jKyIN-fefZRLbl9wZq6xBN8DbVLHcXK74E1MEiirh2dw_BGoz_YgSVOzWC3BDoLC/exec";
-  const SALON_WHATSAPP = "5594991144320";
+  <script>
+    // Mantenha a URL permanente da implantação do Apps Script, terminada em /exec.
+    const API_URL = "https://script.google.com/macros/s/AKfycbz7jKyIN-fefZRLbl9wZq6xBN8DbVLHcXK74E1MEiirh2dw_BGoz_YgSVOzWC3BDoLC/exec";
+    const SALON_WHATSAPP = "5594991144320";
 
-  const $ = (id) => document.getElementById(id);
-  const procedureInputs = [...document.querySelectorAll('#procedureList input[type="checkbox"]')];
-  let selectedStart = "";
-  let requestNumber = 0;
+    const $ = (id) => document.getElementById(id);
+    let selectedStart = "";
+    let requestNumber = 0;
+    let submissionPending = false;
 
-  const BROW = ["Design de sobrancelha", "Henna"];
-  const TREATMENTS = ["Hidratação", "Cauterização", "Coloração/pintura", "Botox Capilar", "Progressiva"];
+    const BROW = ["Design de sobrancelha", "Henna"];
+    const TREATMENTS = ["Hidratação", "Cauterização", "Coloração/pintura", "Botox Capilar", "Progressiva"];
 
-  function checkedValues(name) {
-    return [...document.querySelectorAll('input[name="' + name + '"]:checked')].map(el => el.value);
-  }
-  function selectedProcedures() {
-    return procedureInputs.filter(el => el.checked).map(el => el.value);
-  }
-  function isReturning() {
-    return document.querySelector('input[name="returning"]:checked')?.value === "sim";
-  }
-  function onlyBrows(list) {
-    return list.length > 0 && list.every(x => BROW.includes(x));
-  }
-  function hasHairService(list) {
-    return list.some(x => !BROW.includes(x) && x !== "Avaliação gratuita");
-  }
-  function needsAnamnesis(list) {
-    return !isReturning() && hasHairService(list) && !list.includes("Avaliação gratuita");
-  }
-  function getDuration() {
-    const list = selectedProcedures();
-    if (!list.length) return 0;
-    const length = $("length").value;
-    const strand = $("strand").value;
-    const texture = $("texture").value;
-    const long = ["Longo", "Extra longo"].includes(length);
-    const thickOrCurly = strand === "Grosso" || ["Cacheado", "Crespo"].includes(texture);
-
-    const base = {
-      "Avaliação gratuita":30, "Corte": thickOrCurly ? 60 : 45,
-      "Escova":45 + (long ? 15 : 0) + (thickOrCurly ? 15 : 0),
-      "Hidratação":45 + (long ? 15 : 0) + (thickOrCurly ? 15 : 0),
-      "Cauterização":60 + (long ? 30 : 0),
-      "Coloração/pintura":90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
-      "Botox Capilar":90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
-      "Progressiva":90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
-      "Design de sobrancelha":30, "Henna":45
-    };
-
-    let total = 0;
-    const hasBrush = list.includes("Escova");
-    const hasHydration = list.includes("Hidratação");
-    list.forEach(service => {
-      if (BROW.includes(service) && list.some(x => TREATMENTS.includes(x))) return;
-      if (hasBrush && hasHydration && (service === "Escova" || service === "Hidratação")) return;
-      total += base[service] || 0;
-    });
-    if (hasBrush && hasHydration) {
-      // Uma única lavagem compartilhada; soma-se a etapa de tratamento e modelagem uma vez.
-      total += Math.max(base["Escova"], base["Hidratação"]) + 15;
+    // Busca as caixas no DOM sempre que necessário; não depende de uma lista antiga em memória.
+    function getProcedureInputs() {
+      const container = $("procedureList");
+      return container ? Array.from(container.querySelectorAll('input[type="checkbox"]')) : [];
     }
-    return total;
-  }
-  function updateFormState() {
-    const returning = isReturning();
-    $("newCustomerFields").classList.toggle("hidden", returning);
-    const list = selectedProcedures();
-    const hairVisible = needsAnamnesis(list);
-    $("hairSection").classList.toggle("hidden", !hairVisible);
-    $("durationBox").classList.toggle("hidden", !list.length);
-    $("addOnNote").classList.toggle("hidden", !list.some(x => TREATMENTS.includes(x)));
-    const duration = getDuration();
-    $("durationBox").textContent = duration ? "Tempo estimado: " + duration + " minutos (" + Math.floor(duration/60) + "h" + String(duration%60).padStart(2,"0") + ")." : "";
-    $("durationDisplay").textContent = duration ? duration + " minutos" : "Selecione os procedimentos";
-    selectedStart = "";
-    $("startTime").value = "";
-    refreshSlots();
-  }
-  function updateSourceFields() {
-    const source = $("source").value;
-    $("referralField").classList.toggle("hidden", source !== "Indicação");
-    $("otherSourceField").classList.toggle("hidden", source !== "Outros");
-  }
-  function setMessage(text, type) {
-    $("formMessage").innerHTML = text ? '<div class="message ' + type + '">' + escapeHtml(text) + '</div>' : "";
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  function refreshSlots() {
-    const date = $("date").value;
-    const duration = getDuration();
-    $("slots").innerHTML = "";
-    $("slotStatus").textContent = "";
-    if (!date || !duration) {
-      $("slotStatus").textContent = "Selecione os procedimentos e uma data para consultar os horários.";
-      return;
+
+    function selectedProcedures() {
+      return getProcedureInputs()
+        .filter(input => input.checked === true)
+        .map(input => String(input.value || "").trim())
+        .filter(Boolean);
     }
-    $("slotStatus").textContent = "Consultando horários disponíveis…";
-    const current = ++requestNumber;
-    const callback = "salonCallback" + Date.now() + "_" + current;
-    const script = document.createElement("script");
-    const timeout = setTimeout(() => {
-      cleanup();
-      if (current === requestNumber) $("slotStatus").textContent = "Não foi possível consultar a agenda. Verifique a implantação do Apps Script.";
-    }, 12000);
-    function cleanup() {
-      clearTimeout(timeout);
-      script.remove();
-      try { delete window[callback]; } catch (_) { window[callback] = undefined; }
+
+    function checkedValues(name) {
+      return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'))
+        .map(input => input.value);
     }
-    window[callback] = data => {
-      cleanup();
-      if (current !== requestNumber) return;
-      if (!data || !data.ok) {
-        $("slotStatus").textContent = data?.error || "Erro ao consultar a agenda.";
-        return;
-      }
-      renderSlots(data.slots || []);
-    };
-    script.onerror = () => {
-      cleanup();
-      if (current === requestNumber) $("slotStatus").textContent = "Falha de comunicação com o Google Apps Script.";
-    };
-    script.src = API_URL + "?action=availability&date=" + encodeURIComponent(date) +
-      "&duration=" + duration + "&callback=" + callback + "&_=" + Date.now();
-    document.body.appendChild(script);
-  }
-  function renderSlots(slots) {
-    $("slots").innerHTML = "";
-    const availableCount = slots.filter(s => s.available).length;
-    $("slotStatus").textContent = availableCount
-      ? "Horários verdes estão disponíveis. Selecione um:"
-      : "Não há horários disponíveis para essa data e duração. Tente outro dia.";
-    slots.forEach(slot => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "slot";
-      button.textContent = slot.time;
-      button.disabled = !slot.available;
-      button.addEventListener("click", () => {
-        selectedStart = slot.time;
-        $("startTime").value = slot.time;
-        document.querySelectorAll(".slot").forEach(b => b.classList.remove("selected"));
-        button.classList.add("selected");
+
+    function selectedCustomerType() {
+      return document.querySelector('input[name="returning"]:checked')?.value || "";
+    }
+
+    function isReturning() {
+      return selectedCustomerType() === "sim";
+    }
+
+    function isNewCustomer() {
+      return selectedCustomerType() === "nao";
+    }
+
+    function hasHairService(list) {
+      return list.some(service => !BROW.includes(service) && service !== "Avaliação gratuita");
+    }
+
+    function needsAnamnesis(list) {
+      return isNewCustomer() && hasHairService(list) && !list.includes("Avaliação gratuita");
+    }
+
+    function getDuration() {
+      const list = selectedProcedures();
+      if (!list.length) return 0;
+
+      const length = $("length").value;
+      const strand = $("strand").value;
+      const texture = $("texture").value;
+      const long = ["Longo", "Extra longo"].includes(length);
+      const thickOrCurly = strand === "Grosso" || ["Cacheado", "Crespo"].includes(texture);
+
+      const base = {
+        "Avaliação gratuita": 30,
+        "Corte": thickOrCurly ? 60 : 45,
+        "Escova": 45 + (long ? 15 : 0) + (thickOrCurly ? 15 : 0),
+        "Hidratação": 45 + (long ? 15 : 0) + (thickOrCurly ? 15 : 0),
+        "Cauterização": 60 + (long ? 30 : 0),
+        "Coloração/pintura": 90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
+        "Botox Capilar": 90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
+        "Progressiva": 90 + (long ? 30 : 0) + (thickOrCurly ? 30 : 0),
+        "Design de sobrancelha": 30,
+        "Henna": 45
+      };
+
+      let total = 0;
+      const hasBrush = list.includes("Escova");
+      const hasHydration = list.includes("Hidratação");
+      list.forEach(service => {
+        if (BROW.includes(service) && list.some(item => TREATMENTS.includes(item))) return;
+        if (hasBrush && hasHydration && (service === "Escova" || service === "Hidratação")) return;
+        total += base[service] || 0;
       });
-      $("slots").appendChild(button);
-    });
-  }
-  function validate() {
-    const list = selectedProcedures();
-    if (!document.querySelector('input[name="returning"]:checked')) return "Informe se você já é nossa cliente.";
-    if (!$("name").value.trim()) return "Informe seu nome completo.";
-    if (!list.length) return "Selecione pelo menos um procedimento.";
-    if (!isReturning()) {
-      if (!$("whatsapp").value.trim()) return "Informe seu WhatsApp.";
-      if (!$("source").value) return "Informe por onde conheceu o salão.";
-      if ($("source").value === "Indicação" && !$("referralName").value.trim()) return "Informe quem indicou você.";
-      if ($("source").value === "Outros" && !$("sourceOther").value.trim()) return "Conte por onde conheceu o salão.";
-      if (needsAnamnesis(list)) {
-        if (!$("length").value || !$("strand").value || !$("texture").value) return "Como você ainda não é cliente e não selecionou a Avaliação gratuita, é obrigatório preencher a anamnese do cabelo.";
-      }
-    }
-    if (!$("date").value) return "Escolha a data do atendimento.";
-    if (!selectedStart) return "Selecione um horário disponível.";
-    return "";
-  }
-  function buildPayload() {
-    const list = selectedProcedures();
-    const returning = isReturning();
-    const newClient = !returning;
-    const hairInfo = newClient && needsAnamnesis(list);
-    return {
-      date: $("date").value,
-      start: selectedStart,
-      duration: getDuration(),
-      name: $("name").value.trim(),
-      isReturning: returning,
-      whatsapp: returning ? "" : $("whatsapp").value.trim(),
-      source: returning ? "" : $("source").value,
-      referralName: $("referralName").value.trim(),
-      sourceOther: $("sourceOther").value.trim(),
-      length: hairInfo ? $("length").value : "",
-      strand: hairInfo ? $("strand").value : "",
-      texture: hairInfo ? $("texture").value : "",
-      chemistry: hairInfo ? checkedValues("chemistry") : [],
-      condition: hairInfo ? checkedValues("condition") : [],
-      procedures: list
-    };
-  }
-  $("bookingForm").addEventListener("submit", event => {
-    event.preventDefault();
-    const error = validate();
-    if (error) { setMessage(error, "error"); return; }
 
-    const payload = buildPayload();
-    const button = $("submitBtn");
-    button.disabled = true;
-    button.textContent = "Enviando…";
-    setMessage("", "");
-    const iframe = $("bookingFrame");
-    const oldHandler = window.__salonMessageHandler;
-    if (oldHandler) window.removeEventListener("message", oldHandler);
-    window.__salonMessageHandler = event => {
-      if (!event.data || event.data.type !== "SALAO_BOOKING_RESULT") return;
-      window.removeEventListener("message", window.__salonMessageHandler);
-      button.disabled = false;
-      button.textContent = "Confirmar agendamento";
-      const result = event.data.data;
-      if (!result || !result.ok) {
-        setMessage(result?.error || "Não foi possível salvar o agendamento.", "error");
-        refreshSlots();
+      if (hasBrush && hasHydration) {
+        // Escova e hidratação compartilham uma etapa de lavagem.
+        total += Math.max(base["Escova"], base["Hidratação"]) + 15;
+      }
+      return total;
+    }
+
+    // Exibe 60 min como 1h, 90 min como 1h30 e 150 min como 2h30.
+    function formatDuration(minutes) {
+      const value = Number(minutes) || 0;
+      if (value <= 0) return "—";
+      const hours = Math.floor(value / 60);
+      const remaining = value % 60;
+      if (hours === 0) return remaining + " min";
+      return hours + "h" + (remaining ? String(remaining).padStart(2, "0") : "");
+    }
+
+    function updateFormState() {
+      const customerType = selectedCustomerType();
+      const list = selectedProcedures();
+      const showNewFields = customerType === "nao";
+      const hairVisible = needsAnamnesis(list);
+
+      $("newCustomerFields").classList.toggle("hidden", !showNewFields);
+      $("hairSection").classList.toggle("hidden", !hairVisible);
+      $("durationBox").classList.toggle("hidden", list.length === 0);
+      $("addOnNote").classList.toggle("hidden", !list.some(service => TREATMENTS.includes(service)));
+
+      const duration = getDuration();
+      $("durationValue").textContent = duration ? formatDuration(duration) : "—";
+      $("durationDisplayValue").textContent = duration ? formatDuration(duration) : "Aguardando procedimentos";
+      $("selectedCount").textContent = list.length + (list.length === 1 ? " procedimento selecionado" : " procedimentos selecionados");
+
+      selectedStart = "";
+      $("startTime").value = "";
+      $("selectedTime").textContent = "";
+      refreshSlots();
+    }
+
+    function updateSourceFields() {
+      const source = $("source").value;
+      $("referralField").classList.toggle("hidden", source !== "Indicação");
+      $("otherSourceField").classList.toggle("hidden", source !== "Outros");
+    }
+
+    function setMessage(message, type) {
+      $("formMessage").innerHTML = message
+        ? '<div class="message ' + type + '">' + escapeHtml(message) + '</div>'
+        : "";
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[character]));
+    }
+
+    function refreshSlots() {
+      const date = $("date").value;
+      const duration = getDuration();
+      $("slots").innerHTML = "";
+      $("slotStatus").textContent = "";
+
+      if (!date || !duration) {
+        $("slotStatus").textContent = "Selecione os procedimentos e uma data para consultar os horários.";
         return;
       }
-      setMessage("Agendamento registrado! Abrindo o WhatsApp…", "success");
-      const message = [
-        "Olá! Acabei de realizar um agendamento.",
-        "Nome: " + payload.name,
-        "Data: " + result.date.split("-").reverse().join("/"),
-        "Horário: " + result.start + " às " + result.end,
-        "Procedimentos: " + payload.procedures.join(" + "),
-        "Duração estimada: " + result.duration + " minutos",
-        payload.isReturning ? "Cliente já cadastrada." : "WhatsApp: " + payload.whatsapp,
-        payload.isReturning ? "" : "Como conheceu: " + payload.source +
-          (payload.source === "Indicação" ? " — " + payload.referralName : "") +
-          (payload.source === "Outros" ? " — " + payload.sourceOther : ""),
-        payload.length ? "Comprimento: " + payload.length : "",
-        payload.strand ? "Estrutura: " + payload.strand : "",
-        payload.texture ? "Textura: " + payload.texture : "",
-        payload.chemistry?.length ? "Química: " + payload.chemistry.join(", ") : "",
-        payload.condition?.length ? "Estado atual: " + payload.condition.join(", ") : ""
-      ].filter(Boolean).join("\n");
-      setTimeout(() => {
-        window.location.href = "https://wa.me/" + SALON_WHATSAPP + "?text=" + encodeURIComponent(message);
-      }, 700);
-    };
-    window.addEventListener("message", window.__salonMessageHandler);
-    const postForm = document.createElement("form");
-    postForm.method = "POST";
-    postForm.action = API_URL;
-    postForm.target = "bookingFrame";
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = "payload";
-    input.value = JSON.stringify(payload);
-    postForm.appendChild(input);
-    document.body.appendChild(postForm);
-    postForm.submit();
-    postForm.remove();
-    setTimeout(() => {
-      if (button.disabled) {
-        button.disabled = false;
-        button.textContent = "Confirmar agendamento";
-        setMessage("O Google não confirmou o envio. Verifique a implantação e a permissão de acesso antes de tentar novamente, para evitar duplicidade.", "error");
+
+      $("slotStatus").textContent = "Consultando horários disponíveis…";
+      const current = ++requestNumber;
+      const callback = "salonCallback" + Date.now() + "_" + current;
+      const script = document.createElement("script");
+      const timeout = setTimeout(() => {
+        cleanup();
+        if (current === requestNumber) {
+          $("slotStatus").textContent = "Não foi possível consultar a agenda. Verifique a conexão e tente novamente.";
+        }
+      }, 12000);
+
+      function cleanup() {
+        clearTimeout(timeout);
+        script.remove();
+        try { delete window[callback]; }
+        catch (_) { window[callback] = undefined; }
       }
-    }, 20000);
-  });
 
-  document.querySelectorAll('input[name="returning"]').forEach(el => el.addEventListener("change", updateFormState));
-  procedureInputs.forEach(el => el.addEventListener("change", updateFormState));
-  ["length","strand","texture"].forEach(id => $(id).addEventListener("change", updateFormState));
-  $("date").addEventListener("change", refreshSlots);
-  $("source").addEventListener("change", updateSourceFields);
+      window[callback] = data => {
+        cleanup();
+        if (current !== requestNumber) return;
+        if (!data || !data.ok) {
+          $("slotStatus").textContent = data?.error || "Erro ao consultar a agenda.";
+          return;
+        }
+        renderSlots(data.slots || []);
+      };
 
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  $("date").min = localToday;
-</script>
+      script.onerror = () => {
+        cleanup();
+        if (current === requestNumber) {
+          $("slotStatus").textContent = "Falha de comunicação com o Google Apps Script.";
+        }
+      };
+      script.src = API_URL + "?action=availability&date=" + encodeURIComponent(date) +
+        "&duration=" + duration + "&callback=" + callback + "&_=" + Date.now();
+      document.body.appendChild(script);
+    }
+
+    function renderSlots(slots) {
+      $("slots").innerHTML = "";
+      const availableCount = slots.filter(slot => slot.available).length;
+      $("slotStatus").textContent = availableCount
+        ? "Escolha um dos horários disponíveis:"
+        : "Não há horários disponíveis para essa data e duração. Tente outro dia.";
+
+      slots.forEach(slot => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "slot";
+        button.textContent = slot.time;
+        button.disabled = !slot.available;
+        if (slot.time === selectedStart && slot.available) button.classList.add("selected");
+        button.addEventListener("click", () => {
+          selectedStart = slot.time;
+          $("startTime").value = slot.time;
+          $("selectedTime").textContent = "Horário escolhido: " + slot.time;
+          document.querySelectorAll(".slot").forEach(item => item.classList.remove("selected"));
+          button.classList.add("selected");
+          setMessage("", "");
+        });
+        $("slots").appendChild(button);
+      });
+    }
+
+    function validate() {
+      const list = selectedProcedures();
+      if (!selectedCustomerType()) return "Informe se você já é nossa cliente.";
+      if (!$ ("name").value.trim()) return "Informe seu nome.";
+      if (list.length === 0) return "Marque pelo menos um procedimento na lista antes de continuar.";
+
+      if (isNewCustomer()) {
+        if (!$ ("whatsapp").value.trim()) return "Informe seu WhatsApp.";
+        if (!$ ("source").value) return "Informe por onde conheceu o salão.";
+        if ($("source").value === "Indicação" && !$ ("referralName").value.trim()) return "Informe quem indicou você.";
+        if ($("source").value === "Outros" && !$ ("sourceOther").value.trim()) return "Conte por onde conheceu o salão.";
+        if (needsAnamnesis(list)) {
+          if (!$ ("length").value || !$ ("strand").value || !$ ("texture").value) {
+            return "Como você ainda não é cliente e não selecionou a Avaliação gratuita, é obrigatório preencher a anamnese do cabelo.";
+          }
+        }
+      }
+
+      if (!$ ("date").value) return "Escolha a data do atendimento.";
+      if (!selectedStart) return "Selecione um horário disponível.";
+      return "";
+    }
+
+    function buildPayload() {
+      const list = selectedProcedures();
+      const returning = isReturning();
+      const hairInfo = isNewCustomer() && needsAnamnesis(list);
+      return {
+        date: $("date").value,
+        start: selectedStart,
+        duration: getDuration(), // Continua em minutos para compatibilidade com o Apps Script.
+        name: $("name").value.trim(),
+        isReturning: returning,
+        whatsapp: returning ? "" : $("whatsapp").value.trim(),
+        source: returning ? "" : $("source").value,
+        referralName: $("referralName").value.trim(),
+        sourceOther: $("sourceOther").value.trim(),
+        length: hairInfo ? $("length").value : "",
+        strand: hairInfo ? $("strand").value : "",
+        texture: hairInfo ? $("texture").value : "",
+        chemistry: hairInfo ? checkedValues("chemistry") : [],
+        condition: hairInfo ? checkedValues("condition") : [],
+        procedures: list
+      };
+    }
+
+    $("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (submissionPending) return;
+
+      const error = validate();
+      if (error) {
+        setMessage(error, "error");
+        $("formMessage").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Confere mais uma vez diretamente nas caixas antes de enviar o formulário.
+      const latestProcedures = selectedProcedures();
+      if (latestProcedures.length === 0) {
+        setMessage("Não consegui identificar os procedimentos marcados. Desmarque e marque novamente sua escolha.", "error");
+        return;
+      }
+
+      const payload = buildPayload();
+      submissionPending = true;
+      const button = $("submitBtn");
+      button.disabled = true;
+      button.textContent = "Enviando solicitação…";
+      setMessage("", "");
+
+      const oldHandler = window.__salonMessageHandler;
+      if (oldHandler) window.removeEventListener("message", oldHandler);
+
+      window.__salonMessageHandler = messageEvent => {
+        if (!messageEvent.data || messageEvent.data.type !== "SALAO_BOOKING_RESULT") return;
+        window.removeEventListener("message", window.__salonMessageHandler);
+        submissionPending = false;
+        button.disabled = false;
+        button.innerHTML = 'Solicitar agendamento <span aria-hidden="true">→</span>';
+
+        const result = messageEvent.data.data;
+        if (!result || !result.ok) {
+          setMessage(result?.error || "Não foi possível salvar o agendamento.", "error");
+          refreshSlots();
+          return;
+        }
+
+        setMessage("Solicitação registrada! Abrindo o WhatsApp…", "success");
+        const message = [
+          "Olá! Acabei de realizar uma solicitação de agendamento.",
+          "Nome: " + payload.name,
+          "Data: " + result.date.split("-").reverse().join("/"),
+          "Horário: " + result.start + " às " + result.end,
+          "Procedimentos: " + payload.procedures.join(" + "),
+          "Duração estimada: " + formatDuration(result.duration),
+          payload.isReturning ? "Cliente já cadastrada." : "WhatsApp: " + payload.whatsapp,
+          payload.isReturning ? "" : "Como conheceu: " + payload.source +
+            (payload.source === "Indicação" ? " — " + payload.referralName : "") +
+            (payload.source === "Outros" ? " — " + payload.sourceOther : ""),
+          payload.length ? "Comprimento: " + payload.length : "",
+          payload.strand ? "Estrutura: " + payload.strand : "",
+          payload.texture ? "Textura: " + payload.texture : "",
+          payload.chemistry?.length ? "Química: " + payload.chemistry.join(", ") : "",
+          payload.condition?.length ? "Estado atual: " + payload.condition.join(", ") : ""
+        ].filter(Boolean).join("\n");
+
+        setTimeout(() => {
+          window.location.href = "https://wa.me/" + SALON_WHATSAPP + "?text=" + encodeURIComponent(message);
+        }, 700);
+      };
+      window.addEventListener("message", window.__salonMessageHandler);
+
+      const postForm = document.createElement("form");
+      postForm.method = "POST";
+      postForm.action = API_URL;
+      postForm.target = "bookingFrame";
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "payload";
+      input.value = JSON.stringify(payload);
+      postForm.appendChild(input);
+      document.body.appendChild(postForm);
+      postForm.submit();
+      postForm.remove();
+
+      setTimeout(() => {
+        if (submissionPending) {
+          submissionPending = false;
+          window.removeEventListener("message", window.__salonMessageHandler);
+          button.disabled = false;
+          button.innerHTML = 'Solicitar agendamento <span aria-hidden="true">→</span>';
+          setMessage("O Google não confirmou o envio. Antes de tentar novamente, confira a agenda para evitar uma solicitação duplicada.", "error");
+        }
+      }, 25000);
+    });
+
+    // Delegação de evento: qualquer caixa marcada dentro da lista atualiza a seleção e a duração.
+    $("procedureList").addEventListener("change", event => {
+      if (event.target && event.target.matches('input[type="checkbox"]')) updateFormState();
+    });
+
+    document.querySelectorAll('input[name="returning"]').forEach(input => {
+      input.addEventListener("change", updateFormState);
+    });
+    ["length", "strand", "texture"].forEach(id => {
+      $(id).addEventListener("change", updateFormState);
+    });
+    $("date").addEventListener("change", () => {
+      selectedStart = "";
+      $("startTime").value = "";
+      $("selectedTime").textContent = "";
+      refreshSlots();
+    });
+    $("source").addEventListener("change", updateSourceFields);
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $("date").min = localToday;
+    updateFormState();
+  </script>
 </body>
 </html>
