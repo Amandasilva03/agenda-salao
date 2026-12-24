@@ -727,61 +727,91 @@ body.easy-reading .slot {
         </div>
       </section>
 
-      <section class="card">
-        <div class="step-heading">
-          <span class="step-number">04</span>
-          <div><h2>Escolha a data e o horário</h2><p class="step-caption">Os horários disponíveis serão mostrados após escolher a data.</p></div>
-        </div>
-        <div class="schedule-grid">
-         
-<div class="field">
-  <span class="field-label">Data do atendimento *</span>
-
-  <div class="calendar">
-    <div class="calendar-header">
-      <button type="button" class="calendar-nav" id="previousMonth" aria-label="Mês anterior">‹</button>
-      <strong class="calendar-month" id="calendarMonth">Carregando...</strong>
-      <button type="button" class="calendar-nav" id="nextMonth" aria-label="Próximo mês">›</button>
+      
+<section class="card">
+  <div class="step-heading">
+    <span class="step-number">04</span>
+    <div>
+      <h2>Escolha a data e o horário</h2>
+      <p class="step-caption">Selecione um dia disponível e depois escolha o melhor horário.</p>
     </div>
-
-    <div class="calendar-weekdays" aria-hidden="true">
-      <span>DOM</span><span>SEG</span><span>TER</span>
-      <span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
-    </div>
-
-    <div class="calendar-days" id="calendarDays" aria-label="Dias do mês"></div>
-
-    <div class="calendar-legend">
-      <span><i></i> Disponível</span>
-      <span><i class="red"></i> Lotado</span>
-      <span><i class="gray"></i> Indisponível</span>
-      <span><i class="wine"></i> Selecionado</span>
-    </div>
-    <p class="calendar-help" id="calendarHelp">
-      Selecione os procedimentos para consultar os dias disponíveis.
-    </p>
   </div>
 
-  <input type="hidden" id="date">
-  <p class="hint">Atendimento todos os dias, das 08h às 12h e das 14h às 17h.</p>
-</div>
+  <div class="schedule-grid">
 
-<div class="field" style="margin-top:20px">
-  <span class="field-label">Duração prevista</span>
-  <div id="durationDisplay" class="duration-panel" style="margin:0;min-height:70px">
-    <strong class="duration-value" id="durationDisplayValue" style="margin:0">Aguardando procedimentos</strong>
-</div>
+    <div class="field">
+      <span class="field-label">Data do atendimento *</span>
 
-        <div id="slotStatus" class="loading" aria-live="polite">Selecione os procedimentos e uma data para consultar os horários.</div>
-        <div id="slots" class="slots"></div>
-        <div id="selectedTime" class="selected-time" aria-live="polite"></div>
-        <input type="hidden" id="startTime">
+      <div class="calendar">
+        <div class="calendar-header">
+          <button type="button" class="calendar-nav" id="previousMonth" aria-label="Mês anterior">‹</button>
+          <strong class="calendar-month" id="calendarMonth">Carregando...</strong>
+          <button type="button" class="calendar-nav" id="nextMonth" aria-label="Próximo mês">›</button>
+        </div>
 
-  <div id="slotStatus" class="loading" aria-live="polite">...</div>
-<div id="slots" class="slots"></div>
-<div id="selectedTime" class="selected-time" aria-live="polite"></div>
-<input type="hidden" id="startTime">
-      </section>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>DOM</span>
+          <span>SEG</span>
+          <span>TER</span>
+          <span>QUA</span>
+          <span>QUI</span>
+          <span>SEX</span>
+          <span>SÁB</span>
+        </div>
+
+        <div class="calendar-days" id="calendarDays" aria-label="Dias do mês"></div>
+
+        <div class="calendar-legend">
+          <span><i></i> Disponível</span>
+          <span><i class="red"></i> Lotado</span>
+          <span><i class="gray"></i> Indisponível</span>
+          <span><i class="wine"></i> Selecionado</span>
+        </div>
+
+        <p class="calendar-help" id="calendarHelp">
+          Selecione os procedimentos para consultar os dias disponíveis.
+        </p>
+      </div>
+
+      <input type="hidden" id="date">
+
+      <p class="hint">
+        Atendimento todos os dias, das 08h às 12h e das 14h às 17h.
+      </p>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Duração prevista</span>
+
+      <div id="durationDisplay" class="duration-panel" style="margin:0;min-height:70px">
+        <strong class="duration-value" id="durationDisplayValue" style="margin:0">
+          Aguardando procedimentos
+        </strong>
+      </div>
+
+      <div class="slot-legend">
+        <span class="legend-item">
+          <i class="legend-dot"></i> Disponível
+        </span>
+        <span class="legend-item">
+          <i class="legend-dot unavailable"></i> Indisponível
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="slotStatus" class="loading" aria-live="polite">
+    Selecione os procedimentos e uma data para consultar os horários.
+  </div>
+
+  <div id="slots" class="slots"></div>
+
+  <div id="selectedTime" class="selected-time" aria-live="polite"></div>
+
+  <input type="hidden" id="startTime">
+</section>
+
 
       <div id="formMessage" role="status" aria-live="polite"></div>
       <div class="actions"><button class="btn" id="submitBtn" type="submit">Solicitar agendamento <span aria-hidden="true">→</span></button></div>
@@ -1156,13 +1186,13 @@ refreshSlots();
       }[character]));
     }
 
-    function refreshSlots() {
-     
+    
 async function refreshSlots() {
   const date = $("date").value;
   const duration = getDuration();
 
   $("slots").innerHTML = "";
+  $("selectedTime").textContent = "";
 
   if (!date || !duration) {
     $("slotStatus").textContent =
@@ -1171,36 +1201,25 @@ async function refreshSlots() {
   }
 
   $("slotStatus").textContent = "Consultando horários disponíveis…";
+
   const current = ++requestNumber;
 
   try {
     const data = await queryAvailability(date, duration);
 
+    // Ignora respostas antigas se a cliente mudar a data ou os procedimentos.
     if (current !== requestNumber) return;
 
     renderSlots(data.slots || []);
+
   } catch (error) {
     if (current !== requestNumber) return;
 
     $("slotStatus").textContent =
       "Não foi possível consultar a agenda. Verifique a conexão e tente novamente.";
-  
+  }
 }
 
-      function cleanup() {
-        clearTimeout(timeout);
-        script.remove();
-        try { delete window[callback]; }
-        catch (_) { window[callback] = undefined; }
-      }
-
-      window[callback] = data => {
-        cleanup();
-        if (current !== requestNumber) return;
-        if (!data || !data.ok) {
-          $("slotStatus").textContent = data?.error || "Erro ao consultar a agenda.";
-          return;
-        }
         renderSlots(data.slots || []);
       };
 
@@ -1418,10 +1437,7 @@ async function refreshSlots() {
       setEasyReadingMode(false);
     }
 
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    refreshCalendar();
-updateFormState();
+    updateFormState();
   </script>
 </body>
 </html>
