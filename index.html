@@ -359,6 +359,230 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+    
+/* CALENDÁRIO VISUAL */
+.calendar {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #fff;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.calendar-month {
+  color: var(--wine-dark);
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.calendar-nav {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--wine-dark);
+  background: var(--wine-soft);
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 9px;
+}
+
+.calendar-weekdays span {
+  color: var(--muted);
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 57px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid #b9d8c5;
+  border-radius: 12px;
+  color: #205f40;
+  background: var(--green-bg);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.calendar-day .day-number {
+  font-size: 1rem;
+}
+
+.calendar-day .day-status {
+  font-size: .58rem;
+  font-weight: 750;
+}
+
+.calendar-day.selected {
+  border: 2px solid var(--wine-dark);
+  color: #fff;
+  background: var(--wine);
+}
+
+.calendar-day.full {
+  border-color: #e7bfc2;
+  color: #963f45;
+  background: #fff0f0;
+  cursor: not-allowed;
+}
+
+.calendar-day.past,
+.calendar-day.empty,
+.calendar-day.loading,
+.calendar-day.no-data {
+  border-color: #e9e0e2;
+  color: #aaa1a5;
+  background: #f3f0f1;
+  cursor: not-allowed;
+}
+
+.calendar-day:disabled {
+  opacity: 1;
+}
+
+.calendar-day:not(:disabled):hover {
+  outline: 3px solid rgba(112,75,86,.15);
+  transform: translateY(-1px);
+}
+
+.calendar-help {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: .76rem;
+}
+
+.calendar-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: #dff0e5;
+}
+
+.calendar-legend .red { background: #f8dada; }
+.calendar-legend .gray { background: #e8e4e6; }
+.calendar-legend .wine { background: var(--wine); }
+
+/* HORÁRIOS MAIORES */
+.slots {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.slot {
+  min-height: 58px;
+  padding: 12px 8px;
+  border: 2px solid #a9d1b7;
+  border-radius: 13px;
+  font-size: 1.05rem;
+  font-weight: 850;
+}
+
+.slot:disabled {
+  border: 2px solid #e1dadd;
+  color: #837a7e;
+  background: #f2eff0;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 1;
+}
+
+.slot.selected {
+  border: 2px solid var(--wine-dark);
+}
+
+body.easy-reading .calendar {
+  border: 2px solid #76666c;
+}
+
+body.easy-reading .calendar-month {
+  font-size: 1.3rem;
+}
+
+body.easy-reading .calendar-weekdays span {
+  color: #241b1f;
+  font-size: .95rem;
+}
+
+body.easy-reading .calendar-day {
+  min-height: 68px;
+  border-width: 2px;
+}
+
+body.easy-reading .calendar-day .day-number {
+  font-size: 1.2rem;
+}
+
+body.easy-reading .calendar-day .day-status {
+  font-size: .68rem;
+}
+
+body.easy-reading .calendar-nav {
+  min-width: 52px;
+  min-height: 52px;
+  border: 2px solid #76666c;
+}
+
+body.easy-reading .calendar-day.full {
+  border-color: #963f45;
+  color: #7b2028;
+  background: #ffe4e4;
+}
+
+body.easy-reading .slot {
+  min-height: 66px;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 420px) {
+  .calendar { padding: 12px; }
+  .calendar-weekdays, .calendar-days { gap: 4px; }
+  .calendar-day { min-height: 49px; border-radius: 9px; }
+  .calendar-day .day-status { font-size: .5rem; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
   </style>
 </head>
 <body>
@@ -509,21 +733,54 @@
           <div><h2>Escolha a data e o horário</h2><p class="step-caption">Os horários disponíveis serão mostrados após escolher a data.</p></div>
         </div>
         <div class="schedule-grid">
-          <div class="field">
-            <label for="date">Data do atendimento *</label>
-            <input id="date" type="date" required>
-            <p class="hint">Atendimento todos os dias, das 08h às 12h e das 14h às 17h.</p>
-          </div>
-          <div class="field">
-            <span class="field-label">Duração prevista</span>
-            <div id="durationDisplay" class="duration-panel" style="margin:0;min-height:70px"><strong class="duration-value" id="durationDisplayValue" style="margin:0">Aguardando procedimentos</strong></div>
-            <div class="slot-legend"><span class="legend-item"><i class="legend-dot"></i> Disponível</span><span class="legend-item"><i class="legend-dot unavailable"></i> Indisponível</span></div>
-          </div>
-        </div>
+         
+<div class="field">
+  <span class="field-label">Data do atendimento *</span>
+
+  <div class="calendar">
+    <div class="calendar-header">
+      <button type="button" class="calendar-nav" id="previousMonth" aria-label="Mês anterior">‹</button>
+      <strong class="calendar-month" id="calendarMonth">Carregando...</strong>
+      <button type="button" class="calendar-nav" id="nextMonth" aria-label="Próximo mês">›</button>
+    </div>
+
+    <div class="calendar-weekdays" aria-hidden="true">
+      <span>DOM</span><span>SEG</span><span>TER</span>
+      <span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
+    </div>
+
+    <div class="calendar-days" id="calendarDays" aria-label="Dias do mês"></div>
+
+    <div class="calendar-legend">
+      <span><i></i> Disponível</span>
+      <span><i class="red"></i> Lotado</span>
+      <span><i class="gray"></i> Indisponível</span>
+      <span><i class="wine"></i> Selecionado</span>
+    </div>
+    <p class="calendar-help" id="calendarHelp">
+      Selecione os procedimentos para consultar os dias disponíveis.
+    </p>
+  </div>
+
+  <input type="hidden" id="date">
+  <p class="hint">Atendimento todos os dias, das 08h às 12h e das 14h às 17h.</p>
+</div>
+
+<div class="field" style="margin-top:20px">
+  <span class="field-label">Duração prevista</span>
+  <div id="durationDisplay" class="duration-panel" style="margin:0;min-height:70px">
+    <strong class="duration-value" id="durationDisplayValue" style="margin:0">Aguardando procedimentos</strong>
+</div>
+
         <div id="slotStatus" class="loading" aria-live="polite">Selecione os procedimentos e uma data para consultar os horários.</div>
         <div id="slots" class="slots"></div>
         <div id="selectedTime" class="selected-time" aria-live="polite"></div>
         <input type="hidden" id="startTime">
+
+  <div id="slotStatus" class="loading" aria-live="polite">...</div>
+<div id="slots" class="slots"></div>
+<div id="selectedTime" class="selected-time" aria-live="polite"></div>
+<input type="hidden" id="startTime">
       </section>
 
       <div id="formMessage" role="status" aria-live="polite"></div>
@@ -544,6 +801,229 @@
     let selectedStart = "";
     let requestNumber = 0;
     let submissionPending = false;
+
+    
+let calendarMonth = new Date();
+calendarMonth.setDate(1);
+
+let calendarRequestNumber = 0;
+const availabilityCache = new Map();
+
+function localDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getLocalToday() {
+  return localDateKey(new Date());
+}
+
+function dateFromKey(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function queryAvailability(date, duration) {
+  const cacheKey = date + "|" + duration;
+
+  if (availabilityCache.has(cacheKey)) {
+    return Promise.resolve(availabilityCache.get(cacheKey));
+  }
+
+  return new Promise((resolve, reject) => {
+    const callback = "calendarCallback_" + Date.now() + "_" +
+      Math.random().toString(36).slice(2);
+
+    const script = document.createElement("script");
+    let finished = false;
+
+    const timeout = setTimeout(() => {
+      finish(new Error("Tempo esgotado ao consultar a agenda."));
+    }, 15000);
+
+    function finish(error, data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      script.remove();
+
+      try {
+        delete window[callback];
+      } catch (_) {
+        window[callback] = undefined;
+      }
+
+      if (error) reject(error);
+      else {
+        availabilityCache.set(cacheKey, data);
+        resolve(data);
+      }
+    }
+
+    window[callback] = data => {
+      if (!data || !data.ok) {
+        finish(new Error(data?.error || "Falha na consulta."));
+        return;
+      }
+      finish(null, data);
+    };
+
+    script.onerror = () => finish(new Error("Falha de comunicação."));
+
+    script.src = API_URL +
+      "?action=availability" +
+      "&date=" + encodeURIComponent(date) +
+      "&duration=" + encodeURIComponent(duration) +
+      "&callback=" + callback +
+      "&_=" + Date.now();
+
+    document.body.appendChild(script);
+  });
+}
+
+function renderCalendarShell() {
+  const year = calendarMonth.getFullYear();
+  const month = calendarMonth.getMonth();
+
+  $("calendarMonth").textContent = calendarMonth.toLocaleDateString(
+    "pt-BR", { month: "long", year: "numeric" }
+  );
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const container = $("calendarDays");
+  container.innerHTML = "";
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    empty.className = "calendar-day empty";
+    empty.setAttribute("aria-hidden", "true");
+    container.appendChild(empty);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const key = localDateKey(date);
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "calendar-day loading";
+    button.disabled = true;
+    button.dataset.date = key;
+
+    const number = document.createElement("span");
+    number.className = "day-number";
+    number.textContent = day;
+
+    const status = document.createElement("span");
+    status.className = "day-status";
+    status.textContent = "…";
+
+    button.append(number, status);
+    container.appendChild(button);
+
+    if (key < getLocalToday()) {
+      button.className = "calendar-day past";
+      status.textContent = "Passou";
+      continue;
+    }
+
+    if (!getDuration()) {
+      button.className = "calendar-day no-data";
+      status.textContent = "—";
+      continue;
+    }
+
+    queryAvailability(key, getDuration())
+      .then(data => {
+        if (!button.isConnected) return;
+
+        const count = (data.slots || []).filter(slot => slot.available).length;
+        button.disabled = count === 0;
+
+        if (count > 0) {
+          button.className = "calendar-day";
+          status.textContent = "Livre";
+          button.setAttribute("aria-label", day + ", disponível");
+
+          if ($("date").value === key) {
+            button.classList.add("selected");
+          }
+
+          button.addEventListener("click", () => selectCalendarDate(key));
+        } else {
+          button.className = "calendar-day full";
+          status.textContent = "Lotado";
+          button.setAttribute("aria-label", day + ", lotado");
+        }
+      })
+      .catch(() => {
+        if (!button.isConnected) return;
+        button.className = "calendar-day no-data";
+        button.disabled = true;
+        status.textContent = "Erro";
+        button.title = "Não foi possível consultar este dia.";
+      });
+  }
+}
+
+function selectCalendarDate(key) {
+  $("date").value = key;
+  selectedStart = "";
+  $("startTime").value = "";
+  $("selectedTime").textContent = "";
+
+  document.querySelectorAll(".calendar-day").forEach(button => {
+    button.classList.toggle("selected", button.dataset.date === key);
+  });
+
+  const formatted = dateFromKey(key).toLocaleDateString("pt-BR");
+  $("calendarHelp").textContent = "Data escolhida: " + formatted;
+
+  refreshSlots();
+  setMessage("", "");
+}
+
+function refreshCalendar() {
+  calendarRequestNumber++;
+  renderCalendarShell();
+
+  if (!getDuration()) {
+    $("calendarHelp").textContent =
+      "Selecione os procedimentos para consultar os dias disponíveis.";
+  } else {
+    $("calendarHelp").textContent =
+      "Consultando a disponibilidade dos dias deste mês...";
+  }
+}
+
+$("previousMonth").addEventListener("click", () => {
+  const today = new Date();
+  const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  const previous = new Date(
+    calendarMonth.getFullYear(),
+    calendarMonth.getMonth() - 1,
+    1
+  );
+
+  if (previous < currentMonth) return;
+
+  calendarMonth = previous;
+  refreshCalendar();
+});
+
+$("nextMonth").addEventListener("click", () => {
+  calendarMonth = new Date(
+    calendarMonth.getFullYear(),
+    calendarMonth.getMonth() + 1,
+    1
+  );
+  refreshCalendar();
+});
+
 
     const BROW = ["Design de sobrancelha", "Henna"];
     const TREATMENTS = ["Hidratação", "Cauterização", "Coloração/pintura", "Botox Capilar", "Progressiva"];
@@ -651,10 +1131,11 @@
       $("durationDisplayValue").textContent = duration ? formatDuration(duration) : "Aguardando procedimentos";
       $("selectedCount").textContent = list.length + (list.length === 1 ? " procedimento selecionado" : " procedimentos selecionados");
 
-      selectedStart = "";
-      $("startTime").value = "";
-      $("selectedTime").textContent = "";
-      refreshSlots();
+     selectedStart = "";
+$("startTime").value = "";
+$("selectedTime").textContent = "";
+refreshCalendar();
+refreshSlots();
     }
 
     function updateSourceFields() {
@@ -676,26 +1157,35 @@
     }
 
     function refreshSlots() {
-      const date = $("date").value;
-      const duration = getDuration();
-      $("slots").innerHTML = "";
-      $("slotStatus").textContent = "";
+     
+async function refreshSlots() {
+  const date = $("date").value;
+  const duration = getDuration();
 
-      if (!date || !duration) {
-        $("slotStatus").textContent = "Selecione os procedimentos e uma data para consultar os horários.";
-        return;
-      }
+  $("slots").innerHTML = "";
 
-      $("slotStatus").textContent = "Consultando horários disponíveis…";
-      const current = ++requestNumber;
-      const callback = "salonCallback" + Date.now() + "_" + current;
-      const script = document.createElement("script");
-      const timeout = setTimeout(() => {
-        cleanup();
-        if (current === requestNumber) {
-          $("slotStatus").textContent = "Não foi possível consultar a agenda. Verifique a conexão e tente novamente.";
-        }
-      }, 12000);
+  if (!date || !duration) {
+    $("slotStatus").textContent =
+      "Selecione os procedimentos e uma data para consultar os horários.";
+    return;
+  }
+
+  $("slotStatus").textContent = "Consultando horários disponíveis…";
+  const current = ++requestNumber;
+
+  try {
+    const data = await queryAvailability(date, duration);
+
+    if (current !== requestNumber) return;
+
+    renderSlots(data.slots || []);
+  } catch (error) {
+    if (current !== requestNumber) return;
+
+    $("slotStatus").textContent =
+      "Não foi possível consultar a agenda. Verifique a conexão e tente novamente.";
+  
+}
 
       function cleanup() {
         clearTimeout(timeout);
@@ -899,12 +1389,7 @@
     ["length", "strand", "texture"].forEach(id => {
       $(id).addEventListener("change", updateFormState);
     });
-    $("date").addEventListener("change", () => {
-      selectedStart = "";
-      $("startTime").value = "";
-      $("selectedTime").textContent = "";
-      refreshSlots();
-    });
+   
     $("source").addEventListener("change", updateSourceFields);
 
     // Modo Leitura fácil: preferência salva apenas neste navegador/aparelho.
@@ -935,8 +1420,8 @@
 
     const today = new Date();
     const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    $("date").min = localToday;
-    updateFormState();
+    refreshCalendar();
+updateFormState();
   </script>
 </body>
 </html>
