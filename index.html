@@ -201,11 +201,134 @@
       .form-card, .side-card { border-radius: 21px; }
       .field-grid, .calendar-grid { grid-template-columns: 1fr; }
       .procedure-grid { grid-template-columns: 1fr; }
-      .slots { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .slots { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .date-picker-panel { padding: 12px 9px; }
+      .calendar-weekdays, .calendar-days { gap: 4px; }
+      .calendar-day, .calendar-blank { min-height: 59px; }
+      .calendar-day { border-radius: 10px; }
+      .calendar-day .day-number { font-size: 18px; }
+      .calendar-day .day-note { font-size: 8px; }
+      .month-controls { gap: 5px; }
+      .month-controls strong { min-width: 100px; font-size: 15px; }
+      .month-arrow { width: 34px; height: 34px; }
       .side-card .summary-list { grid-template-columns: 1fr; }
       .choice-row { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+
+    /* Matriz visual de datas: botões amplos, coloridos e fáceis de selecionar. */
+    .date-picker-panel {
+      min-width: 0; padding: 17px; border: 1px solid rgba(184,148,85,.40);
+      border-radius: 18px; background: linear-gradient(145deg,#fffdfd,#fcf4f5 58%,#fbf6ed);
+      box-shadow: 0 8px 24px rgba(89,57,68,.06);
+    }
+    .date-picker-panel.is-disabled { opacity: .48; pointer-events: none; }
+    .date-picker-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .date-picker-caption label { margin: 0; color: var(--wine-deep); font-size: 16px; }
+    .date-picker-caption small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .month-controls { display: flex; align-items: center; gap: 9px; }
+    .month-controls strong { min-width: 125px; color: var(--wine-deep); text-align: center; font-family: Georgia,serif; font-size: 17px; text-transform: capitalize; }
+    .month-arrow { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(184,148,85,.45); border-radius: 12px; background: #fff; color: var(--wine-deep); font-size: 25px; line-height: 1; font-weight: 700; }
+    .month-arrow:hover:not(:disabled) { background: var(--gold-pale); border-color: var(--gold); }
+    .month-arrow:disabled { opacity: .35; cursor: not-allowed; }
+    .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 7px; }
+    .calendar-weekdays { margin-bottom: 7px; }
+    .calendar-weekdays span { padding: 5px 0; color: #947b80; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+    .calendar-day, .calendar-blank { min-width: 0; min-height: 66px; }
+    .calendar-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border: 1px solid #e7cfd5; border-radius: 13px; background: linear-gradient(155deg,#fff 0%,#f8e9ed 100%); color: var(--wine-deep); box-shadow: 0 3px 8px rgba(89,57,68,.045); transition: transform .15s,border-color .15s,box-shadow .15s; }
+    .calendar-day:nth-child(4n+2) { background: linear-gradient(155deg,#fff 0%,#f7efe2 100%); border-color: #ead9ba; }
+    .calendar-day:nth-child(4n+3) { background: linear-gradient(155deg,#fff 0%,#f3e4e9 100%); }
+    .calendar-day:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 6px 14px rgba(89,57,68,.12); }
+    .calendar-day .day-number { font-size: 21px; font-weight: 800; line-height: 1.1; }
+    .calendar-day .day-note { min-height: 14px; color: #9a7a83; font-size: 9px; font-weight: 700; }
+    .calendar-day.today { border: 2px solid var(--gold); }
+    .calendar-day.selected { border: 2px solid #805461; background: linear-gradient(145deg,#946b77,#68434f); color: #fff; box-shadow: 0 5px 13px rgba(89,57,68,.20); }
+    .calendar-day.selected .day-note { color: #f8e9d0; }
+    .calendar-day:disabled { border-color: #eee7e8; background: #f4f1f1; color: #b6aaad; box-shadow: none; cursor: not-allowed; }
+    .calendar-day:disabled .day-note { color: #b6aaad; }
+    .calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 13px; color: var(--muted); font-size: 11px; }
+    .calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+    .selected-dot { background: var(--wine); }
+    .today-dot { border: 2px solid var(--gold); background: #fff; }
+    .time-selection-field { align-self: start; }
+    .slots { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .slot-button { min-height: 57px; border: 1px solid #e7cfd5; border-radius: 13px; background: linear-gradient(145deg,#fff,#f8e9ed); color: var(--wine-deep); font-size: 16px; box-shadow: 0 3px 8px rgba(89,57,68,.05); }
+    .slot-button:nth-child(3n+2) { background: linear-gradient(145deg,#fff,#f7efe2); border-color: #ead9ba; }
+    .slot-button:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-pale); transform: translateY(-1px); }
+    .slot-button.selected { border-color: var(--wine); background: linear-gradient(145deg,#946b77,#68434f); color: #fff; box-shadow: 0 5px 13px rgba(89,57,68,.16); }
+
+    /* Tipografia ampliada: leitura mais confortável em computador e celular. */
+    body { font-size: calc(18px * var(--font-scale)); line-height: 1.65; }
+    .brand-name { font-size: calc(22px * var(--font-scale)); }
+    .brand-sub { font-size: calc(13px * var(--font-scale)); letter-spacing: .14em; }
+    .access-tools span { font-size: calc(14px * var(--font-scale)); }
+    .access-tools button { min-width: 43px; height: 41px; font-size: calc(17px * var(--font-scale)); }
+    .eyebrow { font-size: calc(14px * var(--font-scale)); letter-spacing: .16em; }
+    .hero-lead { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.7; }
+    .hero-note { font-size: calc(16px * var(--font-scale)); line-height: 1.5; }
+    .hero-chip { font-size: calc(14px * var(--font-scale)); padding: 9px 15px; }
+    .intro-item strong { font-size: calc(15px * var(--font-scale)); }
+    .intro-item small { font-size: calc(14px * var(--font-scale)); }
+    .section-heading h2 { font-size: calc(27px * var(--font-scale)); }
+    .section-heading p { font-size: calc(16px * var(--font-scale)); line-height: 1.55; }
+    .section-number { width: 40px; height: 40px; flex-basis: 40px; font-size: calc(19px * var(--font-scale)); }
+    label, .field-label { font-size: calc(16px * var(--font-scale)); line-height: 1.45; }
+    input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+      min-height: 54px; padding: 13px 15px; font-size: calc(17px * var(--font-scale));
+    }
+    textarea { min-height: 110px; }
+    .help-text { font-size: calc(14px * var(--font-scale)); line-height: 1.5; }
+    .choice-card { min-height: 59px; padding: 13px 15px; }
+    .choice-card strong, .procedure-option strong { font-size: calc(16px * var(--font-scale)); line-height: 1.4; }
+    .choice-card small, .procedure-option small { font-size: calc(14px * var(--font-scale)); line-height: 1.5; }
+    .choice-card input, .procedure-option input { width: 19px; height: 19px; }
+    .procedure-option { padding: 15px; }
+    .rule-note, .alert { font-size: calc(14px * var(--font-scale)); line-height: 1.6; }
+    .duration-card span { font-size: calc(14px * var(--font-scale)); }
+    .duration-card strong { font-size: calc(25px * var(--font-scale)); }
+    .slot-heading strong { font-size: calc(15px * var(--font-scale)); }
+    .slot-heading span { font-size: calc(13px * var(--font-scale)); }
+    .slot-button { min-height: 56px; font-size: calc(17px * var(--font-scale)); }
+    .date-picker-caption label { font-size: calc(18px * var(--font-scale)); }
+    .date-picker-caption small { font-size: calc(14px * var(--font-scale)); }
+    .month-controls strong { font-size: calc(18px * var(--font-scale)); }
+    .month-arrow { font-size: calc(27px * var(--font-scale)); }
+    .calendar-weekdays span { font-size: calc(12px * var(--font-scale)); }
+    .calendar-day .day-number { font-size: calc(23px * var(--font-scale)); }
+    .calendar-day .day-note { font-size: calc(11px * var(--font-scale)); }
+    .calendar-legend { font-size: calc(13px * var(--font-scale)); }
+    .empty-state { font-size: calc(15px * var(--font-scale)); line-height: 1.55; }
+    .submit-button { min-height: 60px; font-size: calc(17px * var(--font-scale)); }
+    .privacy-note { font-size: calc(13px * var(--font-scale)); line-height: 1.5; }
+    .side-kicker { font-size: calc(13px * var(--font-scale)); }
+    .side-card h3 { font-size: calc(27px * var(--font-scale)); }
+    .summary-empty, .summary-row, .side-tip { font-size: calc(14px * var(--font-scale)); line-height: 1.55; }
+    .side-tip b { font-size: calc(19px * var(--font-scale)); }
+    .hours-box strong { font-size: calc(15px * var(--font-scale)); }
+    .hours-box p { font-size: calc(14px * var(--font-scale)); line-height: 1.55; }
+    .footer { font-size: calc(13px * var(--font-scale)); }
+    .status-message { font-size: calc(15px * var(--font-scale)); line-height: 1.6; }
+
+    @media (max-width: 580px) {
+      body { font-size: calc(17px * var(--font-scale)); }
+      .brand-name { font-size: calc(18px * var(--font-scale)); }
+      .brand-sub { font-size: calc(11px * var(--font-scale)); letter-spacing: .1em; }
+      .hero-lead { font-size: calc(18px * var(--font-scale)); }
+      .hero-note { align-items: flex-start; font-size: calc(15px * var(--font-scale)); }
+      .intro-item strong { font-size: calc(15px * var(--font-scale)); }
+      .intro-item small { font-size: calc(14px * var(--font-scale)); }
+      .section-heading h2 { font-size: calc(25px * var(--font-scale)); }
+      .section-heading p { font-size: calc(15px * var(--font-scale)); }
+      .procedure-option { padding: 14px; }
+      .slots { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .calendar-day .day-number { font-size: calc(20px * var(--font-scale)); }
+      .calendar-day .day-note { font-size: calc(9px * var(--font-scale)); }
+      .date-picker-top { align-items: flex-start; flex-direction: column; }
+      .month-controls { align-self: stretch; justify-content: space-between; }
+    }
+
   </style>
 </head>
 <body>
@@ -396,12 +519,30 @@
             <span class="duration-seal" aria-hidden="true">✧</span>
           </div>
           <div class="calendar-grid" id="calendarFields">
-            <div class="field">
-              <label for="date">Data desejada <span class="required">*</span></label>
-              <input id="date" name="date" type="date" required>
+            <div class="date-picker-panel" id="datePickerPanel">
+              <div class="date-picker-top">
+                <div class="date-picker-caption">
+                  <label>Escolha uma data <span class="required">*</span></label>
+                  <small>Toque em um dos dias disponíveis para continuar.</small>
+                </div>
+                <div class="month-controls" aria-label="Navegar pelos meses">
+                  <button type="button" id="prevMonth" class="month-arrow" aria-label="Mês anterior">‹</button>
+                  <strong id="monthLabel" aria-live="polite"></strong>
+                  <button type="button" id="nextMonth" class="month-arrow" aria-label="Próximo mês">›</button>
+                </div>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span>
+              </div>
+              <div class="calendar-days" id="calendarDays" aria-label="Calendário para escolher a data"></div>
+              <div class="calendar-legend">
+                <span><i class="legend-dot selected-dot"></i> Data selecionada</span>
+                <span><i class="legend-dot today-dot"></i> Hoje</span>
+              </div>
+              <input id="date" name="date" type="hidden">
             </div>
-            <div class="field">
-              <label>Horário <span class="required">*</span></label>
+            <div class="field time-selection-field">
+              <label>Escolha um horário <span class="required">*</span></label>
               <div class="empty-state" id="slotPlaceholder">Escolha os procedimentos e uma data para consultar os horários.</div>
             </div>
           </div>
@@ -446,12 +587,55 @@
     let loadingAvailability = false;
     let currentDuration = null;
     let requestToken = 0;
+    let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
     function localDateKey(date = new Date()) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const d = String(date.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
+    }
+    function renderDateCalendar() {
+      const year = calendarCursor.getFullYear();
+      const month = calendarCursor.getMonth();
+      const todayKey = localDateKey();
+      const chosenKey = $("date").value;
+      const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const label = calendarCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      $("monthLabel").textContent = label.charAt(0).toUpperCase() + label.slice(1);
+      const thisMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      $("prevMonth").disabled = calendarCursor <= thisMonth;
+      $("calendarDays").innerHTML = "";
+      for (let i = 0; i < firstWeekday; i++) {
+        const blank = document.createElement("span");
+        blank.className = "calendar-blank";
+        blank.setAttribute("aria-hidden", "true");
+        $("calendarDays").appendChild(blank);
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObject = new Date(year, month, day);
+        const dateKey = localDateKey(dateObject);
+        const isToday = dateKey === todayKey;
+        const isPast = dateKey < todayKey;
+        const isSelected = dateKey === chosenKey;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "calendar-day" + (isToday ? " today" : "") + (isSelected ? " selected" : "");
+        button.disabled = isPast || isCutSelected();
+        button.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        button.setAttribute("aria-label", dateObject.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+        const note = isToday ? "Hoje" : isSelected ? "Selecionada" : "Escolher";
+        button.innerHTML = `<span class="day-number">${day}</span><span class="day-note">${note}</span>`;
+        button.addEventListener("click", () => {
+          $("date").value = dateKey;
+          selectedTime = "";
+          availableSlots = [];
+          renderDateCalendar();
+          $("date").dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        $("calendarDays").appendChild(button);
+      }
     }
     $("date").min = localDateKey();
 
@@ -541,6 +725,8 @@
       $("cutAlert").classList.toggle("show", cut);
       $("calendarFields").style.opacity = cut ? ".48" : "1";
       $("date").disabled = cut;
+      $("datePickerPanel").classList.toggle("is-disabled", cut);
+      renderDateCalendar();
       if (cut) {
         selectedTime = "";
         $("slotArea").hidden = true;
@@ -745,6 +931,8 @@
         selectedTime = "";
         availableSlots = [];
         $("date").min = localDateKey();
+        calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+        renderDateCalendar();
         $("slotArea").hidden = true;
         $("slots").innerHTML = "";
         updateConditionalFields();
@@ -768,6 +956,8 @@
     ["source", "chemistry"].forEach(id => $(id).addEventListener("change", () => { updateConditionalFields(); updateSubmitState(); }));
     ["length", "strand", "texture", "condition"].forEach(id => $(id).addEventListener("change", () => { updateDurationAndCalendar(); updateSubmitState(); }));
     ["date"].forEach(id => $(id).addEventListener("change", () => { selectedTime = ""; updateDurationAndCalendar(); }));
+    $("prevMonth").addEventListener("click", () => { calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1); renderDateCalendar(); });
+    $("nextMonth").addEventListener("click", () => { calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1); renderDateCalendar(); });
     ["name", "whatsapp", "referralName", "sourceOther", "chemistryDetails", "notes"].forEach(id => $(id).addEventListener("input", () => { updateSummary(); updateSubmitState(); }));
     $("bookingForm").addEventListener("submit", submitBooking);
 
@@ -782,9 +972,10 @@
     });
 
     let fontScale = 1;
-    $("fontUp").addEventListener("click", () => { fontScale = Math.min(1.25, fontScale + .08); document.documentElement.style.setProperty("--font-scale", fontScale); });
-    $("fontDown").addEventListener("click", () => { fontScale = Math.max(.9, fontScale - .08); document.documentElement.style.setProperty("--font-scale", fontScale); });
+    $("fontUp").addEventListener("click", () => { fontScale = Math.min(1.45, fontScale + .10); document.documentElement.style.setProperty("--font-scale", fontScale); });
+    $("fontDown").addEventListener("click", () => { fontScale = Math.max(.90, fontScale - .10); document.documentElement.style.setProperty("--font-scale", fontScale); });
 
+    renderDateCalendar();
     updateConditionalFields();
     updateSummary();
     updateSubmitState();
