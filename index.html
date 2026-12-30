@@ -714,7 +714,22 @@
       $("chemistryDetails").required = false;
     }
 
+    function invalidateAvailabilityRequest() {
+      // Invalida qualquer resposta antiga quando os procedimentos, a data ou
+      // os dados que alteram a duração mudarem.
+      requestToken++;
+      loadingAvailability = false;
+      availableSlots = [];
+      selectedTime = "";
+      const oldScript = $("availabilityRequestScript");
+      if (oldScript) oldScript.remove();
+      $("slotArea").hidden = true;
+      $("slots").innerHTML = "";
+      updateSubmitState();
+    }
+
     function updateDurationAndCalendar() {
+      invalidateAvailabilityRequest();
       currentDuration = estimatedDuration();
       const p = selected();
       if (!p.length) $("durationText").textContent = "Selecione os procedimentos";
@@ -778,6 +793,7 @@
       const date = $("date").value;
       const duration = currentDuration;
       if (!date || !duration || isCutSelected() || !validateProcedures(false)) return;
+
       const myToken = ++requestToken;
       loadingAvailability = true;
       selectedTime = "";
@@ -786,29 +802,61 @@
       $("slotPlaceholder").textContent = "Aguarde a consulta dos horários.";
       hideAlert($("availabilityAlert"));
       updateSubmitState();
-      const callbackName = "studioAvailabilityCallback";
-      window[callbackName] = function(data) {
-        if (myToken !== requestToken) return;
+
+      let finished = false;
+      let timeoutId;
+      const callbackName = `studioAvailabilityCallback_${myToken}`;
+      const script = document.createElement("script");
+      script.id = "availabilityRequestScript";
+
+      function finishRequest() {
+        if (finished) return false;
+        finished = true;
+        clearTimeout(timeoutId);
+        script.remove();
+        if (window[callbackName] === callback) {
+          delete window[callbackName];
+        }
+        return true;
+      }
+
+      function callback(data) {
+        if (myToken !== requestToken || !finishRequest()) return;
         loadingAvailability = false;
         try {
-          if (!data || data.ok === false) throw new Error(data?.error || data?.message || "Não foi possível consultar a agenda.");
+          if (!data || data.ok === false) {
+            throw new Error(data?.error || data?.message || "Não foi possível consultar a agenda.");
+          }
           availableSlots = normalizeSlots(data);
           renderSlots();
         } catch (err) {
+          availableSlots = [];
           $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">Não foi possível carregar os horários.</div>';
           showAlert($("availabilityAlert"), err.message || "Erro ao consultar a agenda.");
         }
         updateSubmitState();
-      };
-      const script = document.createElement("script");
-      script.src = `${API_URL}?action=availability&date=${encodeURIComponent(date)}&duration=${encodeURIComponent(duration)}&callback=${callbackName}&_=${Date.now()}`;
+      }
+
+      window[callbackName] = callback;
       script.onerror = () => {
-        if (myToken !== requestToken) return;
+        if (myToken !== requestToken || !finishRequest()) return;
         loadingAvailability = false;
+        availableSlots = [];
         $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">Não foi possível conectar à agenda. Tente novamente.</div>';
-        showAlert($("availabilityAlert"), "Não foi possível consultar a agenda. Verifique sua conexão ou tente novamente mais tarde.");
+        showAlert($("availabilityAlert"), "Falha de comunicação com o Google Apps Script. Confira se a implantação está publicada como Aplicativo da Web e com acesso para qualquer pessoa.");
         updateSubmitState();
       };
+
+      timeoutId = setTimeout(() => {
+        if (myToken !== requestToken || !finishRequest()) return;
+        loadingAvailability = false;
+        availableSlots = [];
+        $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">A agenda demorou para responder. Tente consultar novamente.</div>';
+        showAlert($("availabilityAlert"), "A consulta excedeu 12 segundos. Verifique a implantação do Apps Script e tente novamente.");
+        updateSubmitState();
+      }, 12000);
+
+      script.src = `${API_URL}?action=availability&date=${encodeURIComponent(date)}&duration=${encodeURIComponent(duration)}&callback=${encodeURIComponent(callbackName)}&_=${Date.now()}`;
       document.body.appendChild(script);
     }
 
