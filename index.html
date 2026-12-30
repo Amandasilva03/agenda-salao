@@ -670,7 +670,9 @@
       }
       const length = $("length").value;
       const strand = $("strand").value;
-      const texture = $("texture").value;
+      // O servidor só recebe textura quando há anamnese (nova cliente).
+      // Assim, a duração exibida e a recalculada no servidor permanecem iguais.
+      const texture = needsAnamnesis() ? $("texture").value : "";
       const longHair = ["Longo", "Extra longo"].includes(length);
       const thickOrCurly = strand === "Grosso" || ["Cacheado", "Crespo"].includes(texture);
       let total = 0;
@@ -698,11 +700,26 @@
     }
 
     function updateConditionalFields() {
+      const returning = isReturning();
       const source = $("source").value;
-      $("referralField").hidden = source !== "Indicação";
-      $("sourceOtherField").hidden = !["Outros", "Ja conhecia o salao"].includes(source);
-      $("referralName").required = source === "Indicação";
-      $("sourceOther").required = source === "Outros";
+
+      // Clientes já conhecidas são identificadas pelo nome.
+      // WhatsApp e origem do contato ficam apenas para novas clientes.
+      $("whatsapp").closest(".field").hidden = returning;
+      $("source").closest(".field").hidden = returning;
+      $("whatsapp").required = !returning;
+      $("source").required = !returning;
+
+      if (returning) {
+        $("source").value = "";
+        $("sourceOther").value = "";
+        $("referralName").value = "";
+      }
+
+      $("referralField").hidden = returning || source !== "Indicação";
+      $("sourceOtherField").hidden = returning || !["Outros", "Ja conhecia o salao"].includes(source);
+      $("referralName").required = !returning && source === "Indicação";
+      $("sourceOther").required = !returning && source === "Outros";
       $("hairSection").hidden = !needsHairBasics();
       $("anamnesisFields").hidden = !needsAnamnesis();
       $("length").required = needsHairBasics();
@@ -885,13 +902,22 @@
     }
 
     function validateForm(showMessage = true) {
-      const requiredIds = ["name", "whatsapp", "source"];
-      for (const id of requiredIds) {
-        if (!$(id).value.trim()) { if (showMessage) $(id).focus(); return false; }
+      if (!$("name").value.trim()) {
+        if (showMessage) $("name").focus();
+        return false;
       }
       if (!document.querySelector('input[name="customerType"]:checked')) return false;
-      if ($("source").value === "Indicação" && !$("referralName").value.trim()) return false;
-      if ($("source").value === "Outros" && !$("sourceOther").value.trim()) return false;
+
+      if (!isReturning()) {
+        for (const id of ["whatsapp", "source"]) {
+          if (!$(id).value.trim()) { if (showMessage) $(id).focus(); return false; }
+        }
+        if ($("source").value === "Indicação" && !$("referralName").value.trim()) return false;
+        if ($("source").value === "Outros" && !$("sourceOther").value.trim()) return false;
+      } else {
+        const optionalPhone = $("whatsapp").value.replace(/\\D/g, "");
+        if (optionalPhone && (optionalPhone.length < 10 || optionalPhone.length > 13)) return false;
+      }
       if (!selected().length || !validateProcedures(showMessage)) return false;
       if (needsHairBasics() && (!$("length").value || !$("strand").value)) return false;
       if (needsAnamnesis() && (!$("texture").value || !$("chemistry").value || !$("condition").value)) return false;
