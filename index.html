@@ -387,14 +387,14 @@
               <label for="name">Nome completo <span class="required">*</span></label>
               <input id="name" name="name" type="text" autocomplete="name" placeholder="Como podemos chamar você?" maxlength="100" required>
             </div>
-            <div class="field">
+            <div class="field" id="whatsappField">
               <label for="whatsapp">WhatsApp <span class="required">*</span></label>
-              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16" required>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16">
               <small class="help-text">Informe um número para contato sobre seu agendamento.</small>
             </div>
-            <div class="field full">
+            <div class="field full" id="sourceField">
               <label for="source">Como conheceu o Studio? <span class="required">*</span></label>
-              <select id="source" name="source" required>
+              <select id="source" name="source">
                 <option value="">Selecione uma opção</option>
                 <option value="Instagram">Instagram</option>
                 <option value="WhatsApp">WhatsApp</option>
@@ -698,11 +698,18 @@
     }
 
     function updateConditionalFields() {
+      const returning = isReturning();
       const source = $("source").value;
-      $("referralField").hidden = source !== "Indicação";
-      $("sourceOtherField").hidden = !["Outros", "Ja conhecia o salao"].includes(source);
-      $("referralName").required = source === "Indicação";
-      $("sourceOther").required = source === "Outros";
+      // Clientes já conhecidas informam somente o nome; os dados de captação
+      // (WhatsApp e origem) são solicitados apenas às novas clientes.
+      $("whatsappField").hidden = returning;
+      $("sourceField").hidden = returning;
+      $("whatsapp").required = !returning;
+      $("source").required = !returning;
+      $("referralField").hidden = returning || source !== "Indicação";
+      $("sourceOtherField").hidden = returning || !["Outros", "Ja conhecia o salao"].includes(source);
+      $("referralName").required = !returning && source === "Indicação";
+      $("sourceOther").required = !returning && source === "Outros";
       $("hairSection").hidden = !needsHairBasics();
       $("anamnesisFields").hidden = !needsAnamnesis();
       $("length").required = needsHairBasics();
@@ -714,22 +721,7 @@
       $("chemistryDetails").required = false;
     }
 
-    function invalidateAvailabilityRequest() {
-      // Invalida qualquer resposta antiga quando os procedimentos, a data ou
-      // os dados que alteram a duração mudarem.
-      requestToken++;
-      loadingAvailability = false;
-      availableSlots = [];
-      selectedTime = "";
-      const oldScript = $("availabilityRequestScript");
-      if (oldScript) oldScript.remove();
-      $("slotArea").hidden = true;
-      $("slots").innerHTML = "";
-      updateSubmitState();
-    }
-
     function updateDurationAndCalendar() {
-      invalidateAvailabilityRequest();
       currentDuration = estimatedDuration();
       const p = selected();
       if (!p.length) $("durationText").textContent = "Selecione os procedimentos";
@@ -793,7 +785,6 @@
       const date = $("date").value;
       const duration = currentDuration;
       if (!date || !duration || isCutSelected() || !validateProcedures(false)) return;
-
       const myToken = ++requestToken;
       loadingAvailability = true;
       selectedTime = "";
@@ -802,61 +793,29 @@
       $("slotPlaceholder").textContent = "Aguarde a consulta dos horários.";
       hideAlert($("availabilityAlert"));
       updateSubmitState();
-
-      let finished = false;
-      let timeoutId;
-      const callbackName = `studioAvailabilityCallback_${myToken}`;
-      const script = document.createElement("script");
-      script.id = "availabilityRequestScript";
-
-      function finishRequest() {
-        if (finished) return false;
-        finished = true;
-        clearTimeout(timeoutId);
-        script.remove();
-        if (window[callbackName] === callback) {
-          delete window[callbackName];
-        }
-        return true;
-      }
-
-      function callback(data) {
-        if (myToken !== requestToken || !finishRequest()) return;
+      const callbackName = "studioAvailabilityCallback";
+      window[callbackName] = function(data) {
+        if (myToken !== requestToken) return;
         loadingAvailability = false;
         try {
-          if (!data || data.ok === false) {
-            throw new Error(data?.error || data?.message || "Não foi possível consultar a agenda.");
-          }
+          if (!data || data.ok === false) throw new Error(data?.error || data?.message || "Não foi possível consultar a agenda.");
           availableSlots = normalizeSlots(data);
           renderSlots();
         } catch (err) {
-          availableSlots = [];
           $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">Não foi possível carregar os horários.</div>';
           showAlert($("availabilityAlert"), err.message || "Erro ao consultar a agenda.");
         }
         updateSubmitState();
-      }
-
-      window[callbackName] = callback;
+      };
+      const script = document.createElement("script");
+      script.src = `${API_URL}?action=availability&date=${encodeURIComponent(date)}&duration=${encodeURIComponent(duration)}&callback=${callbackName}&_=${Date.now()}`;
       script.onerror = () => {
-        if (myToken !== requestToken || !finishRequest()) return;
+        if (myToken !== requestToken) return;
         loadingAvailability = false;
-        availableSlots = [];
         $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">Não foi possível conectar à agenda. Tente novamente.</div>';
-        showAlert($("availabilityAlert"), "Falha de comunicação com o Google Apps Script. Confira se a implantação está publicada como Aplicativo da Web e com acesso para qualquer pessoa.");
+        showAlert($("availabilityAlert"), "Não foi possível consultar a agenda. Verifique sua conexão ou tente novamente mais tarde.");
         updateSubmitState();
       };
-
-      timeoutId = setTimeout(() => {
-        if (myToken !== requestToken || !finishRequest()) return;
-        loadingAvailability = false;
-        availableSlots = [];
-        $("slots").innerHTML = '<div class="empty-state" style="grid-column:1/-1">A agenda demorou para responder. Tente consultar novamente.</div>';
-        showAlert($("availabilityAlert"), "A consulta excedeu 12 segundos. Verifique a implantação do Apps Script e tente novamente.");
-        updateSubmitState();
-      }, 12000);
-
-      script.src = `${API_URL}?action=availability&date=${encodeURIComponent(date)}&duration=${encodeURIComponent(duration)}&callback=${encodeURIComponent(callbackName)}&_=${Date.now()}`;
       document.body.appendChild(script);
     }
 
@@ -885,13 +844,16 @@
     }
 
     function validateForm(showMessage = true) {
-      const requiredIds = ["name", "whatsapp", "source"];
-      for (const id of requiredIds) {
-        if (!$(id).value.trim()) { if (showMessage) $(id).focus(); return false; }
+      const returning = isReturning();
+      if (!$("name").value.trim()) { if (showMessage) $("name").focus(); return false; }
+      if (!returning) {
+        for (const id of ["whatsapp", "source"]) {
+          if (!$(id).value.trim()) { if (showMessage) $(id).focus(); return false; }
+        }
+        if ($("source").value === "Indicação" && !$("referralName").value.trim()) return false;
+        if ($("source").value === "Outros" && !$("sourceOther").value.trim()) return false;
       }
       if (!document.querySelector('input[name="customerType"]:checked')) return false;
-      if ($("source").value === "Indicação" && !$("referralName").value.trim()) return false;
-      if ($("source").value === "Outros" && !$("sourceOther").value.trim()) return false;
       if (!selected().length || !validateProcedures(showMessage)) return false;
       if (needsHairBasics() && (!$("length").value || !$("strand").value)) return false;
       if (needsAnamnesis() && (!$("texture").value || !$("chemistry").value || !$("condition").value)) return false;
@@ -929,14 +891,14 @@
         startTime: selectedTime,
         duration: currentDuration,
         name: $("name").value.trim(),
-        whatsapp: $("whatsapp").value.trim(),
+        whatsapp: returning ? "" : $("whatsapp").value.trim(),
         isClient: returning,
         isReturning: returning,
         known: returning,
         jaCliente: returning,
-        source: sourceValue,
-        sourceOther: sourceOtherValue,
-        referralName: $("source").value === "Indicação" ? $("referralName").value.trim() : "",
+        source: returning ? "" : sourceValue,
+        sourceOther: returning ? "" : sourceOtherValue,
+        referralName: !returning && $("source").value === "Indicação" ? $("referralName").value.trim() : "",
         procedures,
         length: needsHairBasics() ? $("length").value : "",
         strand: needsHairBasics() ? strand : "",
